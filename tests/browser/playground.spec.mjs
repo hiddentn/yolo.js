@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
 // The playground runs Tiny YOLOv3 on WebAssembly (auto skips software WebGPU adapters).
@@ -88,6 +89,10 @@ test('detects the sample image and refines thresholds without inference', async 
 
 test('opens local images and switches models', async ({ page }) => {
   const errors = watch(page)
+  // The confirmation is cancelled before any download, so an unprepared YOLOv3 only needs to look available.
+  if (!existsSync('.cache/example/models/yolov3.json')) {
+    await page.route('**/models/yolov3.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }))
+  }
   await page.goto('/')
   await expect(metrics(page)).toHaveAttribute('data-inferences', '1')
   await page.locator('input[type=file]').setInputFiles('.cache/example/dog.png')
