@@ -215,6 +215,14 @@ async function sustain(page, { src, seconds, windows = [] }) {
       const start = performance.now()
       const end = start + seconds * 1000
       while (performance.now() < end) {
+        // The restart seek briefly leaves no current frame.
+        if (video.readyState < 2) {
+          await new Promise((resolve) => {
+            video.addEventListener('canplay', resolve, { once: true })
+            setTimeout(resolve, 1000)
+          })
+          continue
+        }
         const time = video.currentTime
         const bitmap = await createImageBitmap(video)
         const { detections, timings } = await call({ type: 'detect', image: bitmap }, [bitmap])

@@ -4,12 +4,22 @@ import { expect, test } from '@playwright/test'
 // The playground runs Tiny YOLOv3 on WebAssembly (auto skips software WebGPU adapters).
 // Firefox and WebKit run the same flows; only Chromium reports JS heap sizes for the memory check.
 
-/** Fail the test on uncaught page errors and console errors. */
+/**
+ * Fail the test on uncaught page errors and console errors. Chromium and WebKit
+ * log a 404 when the availability check probes an unprepared model's manifest.
+ */
 function watch(page) {
   const errors = []
+  const probes = new Set()
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('response', (response) => {
+    if (response.status() === 404 && response.request().method() === 'HEAD' && /\/models\/[\w-]+\.json$/.test(response.url())) probes.add(response.url())
+  })
   page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text())
+    if (message.type() !== 'error') return
+    const url = message.location()?.url
+    if (/status of 404/.test(message.text()) && (probes.has(url) || /\/models\/[\w-]+\.json$/.test(url ?? ''))) return
+    errors.push(message.text())
   })
   return errors
 }
