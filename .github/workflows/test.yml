@@ -1,0 +1,32 @@
+name: Test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24, 26]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - uses: astral-sh/setup-uv@v10
+      - run: pnpm test:tools
+      - run: pnpm model:prepare
+      - run: pnpm test:integration
+      - if: matrix.node == 26
+        run: |
+          pnpm exec playwright install --with-deps chromium firefox webkit
+          pnpm media:prepare
+          pnpm test:browser
+          pnpm --filter @hiddentn/yolo.js pack --pack-destination .cache/packed

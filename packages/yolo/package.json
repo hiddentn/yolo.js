@@ -1,0 +1,46 @@
+{
+  "name": "@hiddentn/yolo.js",
+  "version": "0.2.0-alpha.0",
+  "description": "Original Darknet YOLOv1, v2, v3, Tiny and YOLO9000 detectors for browsers and Node.js",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hiddentn/yolo.js.git",
+    "directory": "packages/yolo"
+  },
+  "engines": { "node": ">=22.18.0" },
+  "files": ["dist", "LICENSE"],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "browser": "./dist/browser.js",
+      "node": "./dist/node.js",
+      "default": "./dist/browser.js"
+    },
+    "./browser": "./dist/browser.js",
+    "./node": "./dist/node.js"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "peerDependencies": {
+    "onnxruntime-node": "catalog:",
+    "onnxruntime-web": "catalog:",
+    "sharp": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "onnxruntime-node": { "optional": true },
+    "onnxruntime-web": { "optional": true },
+    "sharp": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "onnxruntime-common": "catalog:",
+    "onnxruntime-node": "catalog:",
+    "onnxruntime-web": "catalog:",
+    "sharp": "catalog:",
+    "typescript": "catalog:"
+  }
+}

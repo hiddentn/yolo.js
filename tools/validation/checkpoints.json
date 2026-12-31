@@ -1,0 +1,160 @@
+{
+  "darknet": "f6afaabcdf85f77e7aff2ec55c020c0e297c77f9",
+  "images": {
+    "dog": "5a9522051c3cec2bbd2f6323fccba32e8fbf3ddcc2b3e2fd46b04c720bc6f866",
+    "person": "cdcbab947e46110fc2b77784ac54ddbbab2640f1e44cb5e91fc8984a9793a7d1",
+    "horses": "c8f0a677a1356569e2ce71d2fa88c1030c0ae57ecf5e14170e02d9a86a20dcb4",
+    "scream": "dcab7bae866fbb396e01ab27a9c8d2d40b3e80911dafb05a5fa18d1bac6b8d17"
+  },
+  "metadata": {
+    "9k.tree": "124b05033e928707069995e1b61823c80f10fc14d82f84c9cd5575443b61be54",
+    "9k.labels": "2bd6c1881c7f14b1a01b091584fa66c982f0f72e574ce861ccef5a9402219fac",
+    "9k.names": "ec9d79f248c0faff73e84b1980eb0b0ef56ad46005ba0b61bf8ab1d7f844f038",
+    "coco.names": "634a1132eb33f8091d60f2c346ababe8b905ae08387037aed883953b7329af84",
+    "voc.names": "f14861775969fd006b382e005f96dc811ef062ea4a37356efb70d7775e90f743"
+  },
+  "models": {
+    "yolov3-tiny": {
+      "input": 416,
+      "heads": [
+        [
+          1,
+          255,
+          13,
+          13
+        ],
+        [
+          1,
+          255,
+          26,
+          26
+        ]
+      ],
+      "cfgSha256": "84eb7a675ef87c906019ff5a6e0effe275d175adb75100dcb47f0727917dc2c7",
+      "url": "https://github.com/ultralytics/yolov3/releases/download/v8/yolov3-tiny.weights",
+      "bytes": 35434956,
+      "sha256": "dccea06f59b781ec1234ddf8d1e94b9519a97f4245748a7d4db75d5b7080a42c",
+      "graphSha256": "0f27e53c8e21666b5dc5c288de9bd52918a1a9aef595bcddb80ff202aa226437",
+      "graphBytes": 35401441
+    },
+    "yolov3": {
+      "input": 608,
+      "heads": [
+        [
+          1,
+          255,
+          19,
+          19
+        ],
+        [
+          1,
+          255,
+          38,
+          38
+        ],
+        [
+          1,
+          255,
+          76,
+          76
+        ]
+      ],
+      "cfgSha256": "22489ea38575dfa36c67a90048e8759576416a79d32dc11e15d2217777b9a953",
+      "url": "https://github.com/AlexeyAB/darknet/releases/download/darknet_yolo_v3_optimal/yolov3.weights",
+      "bytes": 248007048,
+      "sha256": "523e4e69e1d015393a1b0a441cef1d9c7659e3eb2d7e15f793f060a21b32f297",
+      "graphSha256": "d3856e017189376ce8dc30ec159687916fec1b89ffeb70a522e899d7ad45212a",
+      "graphBytes": 247715184
+    },
+    "yolov2-tiny": {
+      "input": 416,
+      "heads": [
+        [
+          1,
+          425,
+          13,
+          13
+        ]
+      ],
+      "cfgSha256": "58e8f4390c8080a90a40f3b7ec5868ee9ae32519f3c08f57d104e494de04b34d",
+      "url": "https://web.archive.org/web/20201116160818if_/https://pjreddie.com/media/files/yolov2-tiny.weights",
+      "bytes": 44948600,
+      "sha256": "16f4e870f1aed83f0089cb69bfda6b53cb7b2a4a01721be56eaf5c899dfac45f",
+      "graphSha256": "92e98d81985abcf946b382f2d6e81e3a905fedca403f1345ac401a487d2f871d",
+      "graphBytes": 44921335
+    },
+    "yolov2": {
+      "input": 608,
+      "heads": [
+        [
+          1,
+          425,
+          19,
+          19
+        ]
+      ],
+      "cfgSha256": "9bb5bd2620624613483c8447bc713fe99e0a4af5f8e8d923b81520a162993574",
+      "url": "https://media.githubusercontent.com/media/lgsvl/autoware-perception/b4175ed5fc74cc96ab736e84a2a5f90f10973246/yolov2/yolo.weights",
+      "bytes": 203934260,
+      "sha256": "d9945162ed6f54ce1a901e3ec537bdba4d572ecae7873087bd730e5a7942df3f",
+      "graphSha256": "0bec8dceef3f25d4ac9dc1b0f4d17b56acd4aa9a0750db664c02ae8826c83259",
+      "graphBytes": 203817814
+    },
+    "yolov1-tiny": {
+      "input": 448,
+      "heads": [
+        [
+          1,
+          1470
+        ]
+      ],
+      "cfgSha256": "2e057d9f1ab316b810c618159b1d2280aaa063f56902239a600fe54d13974018",
+      "url": "https://web.archive.org/web/20250415164908if_/https://pjreddie.com/media/files/yolov1/tiny-yolov1.weights",
+      "bytes": 108399816,
+      "sha256": "af7f52c9acb6757bc8fcbb165ac35c6201e40988650e42b0eded361c14bbaaaf",
+      "graphSha256": "30fa296969441e72670f4daedf919274d6721ba3571dbcf5cb94e1539e8b8ab7",
+      "graphBytes": 108375642
+    },
+    "yolov1": {
+      "input": 448,
+      "heads": [
+        [
+          1,
+          1715
+        ]
+      ],
+      "cfgSha256": "8b4b951dd646478ea4214cb389d152793ca98e5c6e67266884908ba084b6211e",
+      "url": "https://web.archive.org/web/20190425191345if_/https://pjreddie.com/media/files/yolov1/yolov1.weights",
+      "bytes": 789312988,
+      "sha256": "47c7c5c46b9888f7a3c29b0906be69ab6598412b5088f5837e795194e591ae1e",
+      "graphSha256": "82ea5581235741f7c5116b5e1cc1367b60ec71c4cb19804c994902786cbf0e08",
+      "graphBytes": 789166989
+    },
+    "yolo9000": {
+      "input": 544,
+      "heads": [
+        [
+          1,
+          28269,
+          17,
+          17
+        ]
+      ],
+      "cfgSha256": "cfcdfc59907887f22bafb738b4c05bffdd0ff5861918eb280a2d0dce88666096",
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/philipperemy/yolo-9000/ea3674006ff272b2493855a269cd7879feafdd31/yolo9000-weights/xaa",
+          "bytes": 99614720
+        },
+        {
+          "url": "https://raw.githubusercontent.com/philipperemy/yolo-9000/ea3674006ff272b2493855a269cd7879feafdd31/yolo9000-weights/xab",
+          "bytes": 95615300
+        }
+      ],
+      "bytes": 195230020,
+      "sha256": "6a3d93b9d0ffafc5bcb39bfc0e4fb554234a6e3afd9f0158b818b5689daae05d",
+      "graphSha256": "6d59a4ba2ab340d5b078855c44c3a7aab5dcb10ceafc141c9ea546c6baccbf98",
+      "graphBytes": 195149599
+    }
+  }
+}

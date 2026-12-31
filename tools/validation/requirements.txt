@@ -1,0 +1,5 @@
+# Python 3.12, CPU reference and model conversion only.
+numpy==2.6.0
+onnx==1.24.0
+onnxruntime==1.32.0
+pillow==13.0.0

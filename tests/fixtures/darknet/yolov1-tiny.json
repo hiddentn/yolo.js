@@ -1,0 +1,94 @@
+{
+ "model": "yolov1-tiny",
+ "darknet": "f6afaabcdf85f77e7aff2ec55c020c0e297c77f9",
+ "cfgSha256": "2e057d9f1ab316b810c618159b1d2280aaa063f56902239a600fe54d13974018",
+ "weightsSha256": "af7f52c9acb6757bc8fcbb165ac35c6201e40988650e42b0eded361c14bbaaaf",
+ "thresholds": {
+  "score": 0.25,
+  "hierarchy": 0.5,
+  "iou": 0.45
+ },
+ "cases": {
+  "dog": {
+   "width": 768,
+   "height": 576,
+   "inputSha256": "5eac5860a739c012fc2c0b2a6c9ea35018e404772ab87db6b2fd8c6da34d47e5",
+   "detections": [
+    {
+     "classId": 11,
+     "score": 0.272650182,
+     "x": 0.264805704,
+     "y": 0.669967294,
+     "w": 0.307666242,
+     "h": 0.586061537
+    },
+    {
+     "classId": 6,
+     "score": 0.569168568,
+     "x": 0.742547989,
+     "y": 0.214266226,
+     "w": 0.32345888,
+     "h": 0.163676962
+    }
+   ]
+  },
+  "person": {
+   "width": 640,
+   "height": 424,
+   "inputSha256": "e265078cd306ba4b22f1463dcfc9cfb926206c6ced02fc9ea8788b0d242f4d8e",
+   "detections": [
+    {
+     "classId": 14,
+     "score": 0.6210289,
+     "x": 0.362558752,
+     "y": 0.535973847,
+     "w": 0.220620275,
+     "h": 0.587032497
+    },
+    {
+     "classId": 12,
+     "score": 0.304235965,
+     "x": 0.778236926,
+     "y": 0.564755619,
+     "w": 0.346668959,
+     "h": 0.602257788
+    },
+    {
+     "classId": 11,
+     "score": 0.395146579,
+     "x": 0.221811533,
+     "y": 0.717078388,
+     "w": 0.16993919,
+     "h": 0.213081226
+    }
+   ]
+  },
+  "horses": {
+   "width": 773,
+   "height": 512,
+   "inputSha256": "c8f18440bc6e8c0e917b51266975eec21ba11ab4510a5359054e8480e04ffbac",
+   "detections": [
+    {
+     "classId": 9,
+     "score": 0.592009842,
+     "x": 0.197922587,
+     "y": 0.592945993,
+     "w": 0.380454153,
+     "h": 0.346170157
+    }
+   ]
+  },
+  "scream": {
+   "width": 352,
+   "height": 448,
+   "inputSha256": "b46b011c4ed97b7e572537bc56d7508d49a699f7ccd3284d52af84892cbe7dbe",
+   "detections": []
+  },
+  "blank": {
+   "width": 320,
+   "height": 240,
+   "inputSha256": "2808ada0833fc3b4a0ee7c7df7ddf8dfd182eccca458e80fa34d4b96c9bb2c40",
+   "detections": []
+  }
+ }
+}

@@ -1,57 +1,38 @@
 {
-  "name": "@hiddentn/yolo.js",
-  "version": "0.1.0",
-  "description": "a JavaScript API for YOLO Object detection in the browser and Node with tensorflow.js",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/TheHidden1/YOLO.JS.git"
+  "name": "yolo.js-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22.18.0"
   },
-  "files": [
-    "build/**/*"
-  ],
-  "main": "build/commonjs/index.js",
-  "types": "build/commonjs/index.d.ts",
-  "module": "build/es6/index.js",
-  "jsdelivr": "dist/yolo.js",
-  "unpkg": "dist/yolo.js",
   "scripts": {
-    "clean": "rimraf dist build",
-    "start:browser": "webpack-dev-server --open --config webpack.dev.js",
-    "build:browser": "webpack --config webpack.prod.js",
-    "build:commonjs": "tsc",
-    "build:es6": "tsc --p tsconfig.es6.json",
-    "build": "npm run clean && npm run lint && npm run build:browser && npm run build:commonjs && npm run build:es6",
-    "lint": "tslint -p . -t verbose"
-  },
-  "bugs": {
-    "url": "https://github.com/TheHidden1/YOLO.JS/issues"
-  },
-  "homepage": "https://github.com/TheHidden1/YOLO.JS#readme",
-  "keywords": [
-    "YOLO",
-    "Classification",
-    "Object Detection",
-    "TF.js",
-    "AI",
-    "ML"
-  ],
-  "author": "TheHidden1",
-  "license": "MIT",
-  "peerDependencies": {
-    "@tensorflow/tfjs": "^1.0.2"
+    "build": "pnpm --filter @hiddentn/yolo.js build",
+    "build:web": "pnpm build && pnpm --filter @yolo/example build",
+    "dev": "pnpm build && pnpm --filter @yolo/example dev",
+    "model:prepare": "uv run --python 3.12 --no-project --with-requirements tools/validation/requirements.txt tools/validation/prepare.py",
+    "media:prepare": "uv run --python 3.12 --no-project --with imageio-ffmpeg==0.6.0 tools/validation/media.py",
+    "example:node": "pnpm build && node examples/node/detect.mjs",
+    "example:annotate": "pnpm build && node examples/node/annotate.mjs",
+    "bench": "pnpm build && node examples/node/benchmark.mjs",
+    "test": "vitest run",
+    "test:tools": "uv run --python 3.12 --no-project --with-requirements tools/validation/requirements.txt sh -c 'python -m unittest discover -s tests/converter && python -m unittest discover -s tests/validation'",
+    "test:integration": "pnpm build && node --test tests/integration/*.test.mjs",
+    "test:browser": "pnpm build && pnpm --filter @yolo/example build --mode test && playwright test",
+    "typecheck": "pnpm build && tsc --noEmit && pnpm --filter @yolo/example typecheck",
+    "lint": "oxlint --type-aware packages/yolo/src apps/web/src tests/unit",
+    "format": "oxfmt --write packages/yolo/src apps/web/src apps/web/vite.config.ts apps/web/api-test-worker.js tests/unit tests/integration tests/browser examples/node playwright.config.ts vitest.config.ts"
   },
   "devDependencies": {
-    "@tensorflow/tfjs": "^1.0.2",
-    "@types/node": "^11.12.0",
-    "awesome-typescript-loader": "^5.2.1",
-    "rimraf": "2.6.2",
-    "terser-webpack-plugin": "^1.2.3",
-    "tslint": "^5.14.0",
-    "tslint-loader": "^3.5.4",
-    "typescript": "^3.3.3",
-    "webpack": "^4.29.5",
-    "webpack-cli": "^3.3.0",
-    "webpack-dev-server": "^3.2.1",
-    "webpack-merge": "^4.2.1"
-  }
+    "@hiddentn/yolo.js": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "sharp": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "description": "Original Darknet YOLO detectors (v1, v2, v3, Tiny and YOLO9000) for browsers and Node.js"
 }

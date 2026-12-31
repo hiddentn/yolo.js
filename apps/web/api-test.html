@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <title>Detector API test</title>
+  <script type="module">
+    import { createDetector, configureRuntime, webgpuUnavailable } from '@hiddentn/yolo.js'
+    Object.assign(window, {
+      createDetector,
+      configureRuntime,
+      webgpuUnavailable,
+      createWorker: () => new Worker(new URL('./api-test-worker.js', import.meta.url), { type: 'module' }),
+    })
+    window.ready = true
+  </script>
+</html>

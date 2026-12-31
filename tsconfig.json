@@ -1,36 +1,12 @@
 {
   "compilerOptions": {
-    
-    "lib": ["es2015", "dom"],
-
-    "outDir": "build/commonjs",  
-    "module": "commonjs",
-    "target": "es5",
-
-    "noImplicitAny": false,
-    "sourceMap": true,
-    "removeComments": false,
-    "preserveConstEnums": true,
-    "declaration": true,
-    "esModuleInterop": true,
-    "moduleResolution": "node",
-    "noUnusedLocals": true,
-    "noImplicitReturns": true,
-    "noImplicitThis": true,
-    "alwaysStrict": true,
-    "noUnusedParameters": false,
-    "pretty": true,
-    "noFallthroughCasesInSwitch": true,
-    "allowUnreachableCode": false,
-    "downlevelIteration": true
+    "target": "ES2023",
+    "module": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "types": ["node"]
   },
-  "include": [
-    "src"
-  ],
-  "exclude": [
-    "demos/**/**",
-    "dist",
-    "node_modules",
-    "img"
-  ]
+  "include": ["tests/unit", "playwright.config.ts", "vitest.config.ts"]
 }

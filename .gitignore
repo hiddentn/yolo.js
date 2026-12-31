@@ -6,7 +6,7 @@ yarn-debug.log*
 yarn-error.log*
 
 node_modules
-lib
+/lib
 lib-esm
 _bundles
 
@@ -81,3 +81,17 @@ typings/
 
 # FuseBox cache
 .fusebox/
+
+# Local Darknet references, converted networks and validation runs
+.venv/
+__pycache__/
+*.weights
+*.onnx
+*.onnx.data
+*.bin
+packages/*/dist/
+apps/*/dist/
+apps/*/dist-*/
+test-results/
+playwright-report/
+*.tsbuildinfo

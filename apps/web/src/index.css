@@ -1,0 +1,79 @@
+@layer ui-sdk;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/geist';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: 'Geist Variable', sans-serif;
+  --color-background: #fff;
+  --color-foreground: #171923;
+  --color-primary: #4e46dc;
+  --color-primary-foreground: #fff;
+  --color-secondary: #eff0ff;
+  --color-secondary-foreground: #3635a7;
+  --color-muted: #edeff5;
+  --color-muted-foreground: #60677a;
+  --color-destructive: #ba2537;
+  --color-border: #e1e4ec;
+  --color-input: #d9dce6;
+  --color-ring: #6764e8;
+  --color-card: #fff;
+  --color-card-foreground: #171923;
+  --color-popover: #fff;
+  --color-popover-foreground: #171923;
+  --color-accent: #eff0ff;
+  --color-accent-foreground: #3635a7;
+  --color-chart-1: #94a3b8;
+  --color-chart-2: #22c55e;
+  --color-chart-3: #6366f1;
+  --color-chart-4: #f59e0b;
+  --radius-md: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-[#f7f8fb] font-sans text-foreground antialiased;
+  }
+
+  button:enabled,
+  [data-ui-sdk-slider-control] {
+    cursor: pointer;
+  }
+
+  dt {
+    @apply flex items-center gap-2 text-muted-foreground;
+  }
+
+  dt svg {
+    @apply size-4;
+  }
+
+  dd {
+    @apply text-right font-medium tabular-nums;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-7;
+  }
+
+  .panel {
+    @apply overflow-hidden rounded-2xl border bg-white shadow-xs;
+  }
+
+  .panel-title {
+    @apply text-sm font-semibold tracking-tight;
+  }
+
+  .stage-box {
+    background: repeating-conic-gradient(#1c1f2a 0 25%, #22252f 0 50%) 0 0 / 24px 24px;
+  }
+}

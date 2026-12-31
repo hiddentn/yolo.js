@@ -1,93 +1,34 @@
-# YOLO.JS
-A work in progress implementaion of the YOLO object detection in javascript running on top of Tensorflow.js 
+# YOLO.js
 
-[![Build Status](https://hiddentn.visualstudio.com/YOLO.JS/_apis/build/status/TheHidden1.YOLO.JS?branchName=master)](https://hiddentn.visualstudio.com/YOLO.JS/_build/latest?definitionId=3&branchName=master)
-[![version](https://img.shields.io/github/package-json/v/TheHidden1/YOLO.JS.svg)](https://github.com/TheHidden1/YOLO.JS/releases)
-[![npm](https://img.shields.io/npm/v/@hiddentn/yolo.js.svg)](https://www.npmjs.com/package/@hiddentn/yolo.js)
-[![license](https://img.shields.io/github/license/TheHidden1/YOLO.JS.svg)](https://github.com/TheHidden1/YOLO.JS/blob/master/LICENSE)
+Run the original Darknet **YOLOv1, YOLOv2, YOLOv3**, their Tiny variants and **YOLO9000** locally with TypeScript: native ONNX Runtime CPU in Node.js, WebAssembly or WebGPU in browsers. Detectors return labels, scores and boxes in original-image pixels and match pinned Darknet CPU outputs. This development version breaks compatibility with 0.1.x.
 
-this Readme is outdated and i will edit it soon
+| Model | Dataset | Input | Graph | Head |
+| --- | --- | ---: | ---: | --- |
+| `yolov3-tiny` | COCO, 80 classes | 416 | 35 MB | YOLO |
+| `yolov3` | COCO, 80 classes | 608 | 248 MB | YOLO |
+| `yolov2-tiny` | COCO, 80 classes | 416 | 45 MB | region |
+| `yolov2` | COCO, 80 classes | 608 | 204 MB | region |
+| `yolo9000` | WordTree, 9,418 classes | 544 | 195 MB | region tree |
+| `yolov1-tiny` | VOC, 20 classes | 448 | 108 MB | detection |
+| `yolov1` | VOC, 20 classes | 448 | 789 MB | detection |
 
-## Examples
-#### YOLOv2-Light
-![](img/yolo-light-v2.gif)
-detections with yolo-v2-light with 416x416 input size on a GTX 1050ti/Chrome/Win10x64  ± 25 FPS :dash:
+## Try it from source
 
-#### YOLOv3
-![](img/yolo-full-v3.gif)
-detections with yolo-v3 pretrained weights with 224x224 input size on a GTX 1050ti/Chrome/Win10x64  ± 9 FPS
+Use Node 22.18+ (26 recommended), pnpm 12.31 and [uv](https://docs.astral.sh/uv/).
 
-Video source source: https://www.youtube.com/watch?v=u68EWmtKZw0
-
-## Usage
-
-```cmd
-> git clone ... 
-> npm install
-> webpack
-```
-if everything went sucessfully, you should see a `yolo.js` in the `/dist` folder
-
-### Detector:eyes:
-```html
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.0.0/dist/tf.min.js"></script>
-<script src="path/to/yolo/yolo.js">
-```
-```javascript
-const config = {
-    // Model URL
-    modelURL: '',
-    // Model version : this is important as there is some post processing changes between yolov2 and yolov3
-    // 'v2' ||'v3'
-    version: 'v2',
-    // this is the size of the model input image : you can lower this to gain more performance
-    modelSize: 416,
-    // Intersection over inion Threshold and Class probability Threshold
-    // we use these to filter the output of the neuralnet
-    iouThreshold: 0.5,
-    classProbThreshold: 0.5,
-    // max detection output
-    maxOutput: 20,
-    // class labels
-    labels: COCO_CLASSES,
-    // more info see: https://arxiv.org/pdf/1612.08242.pdf
-    anchors: [
-        [0.57273, 0.677385],
-        [1.87446, 2.06253],
-        [3.33843, 5.47434],
-        [7.88282, 3.52778],
-        [9.77052, 9.16828],
-    ],
-    masks: [[0, 1, 2, 3, 4]],
-    // this is just more customization options concerning the preprocessing phase
-    preProcessingOptions: {
-        // 'NearestNeighbor'  - this output a more accurate image but but take a bit longer
-        // 'Bilinear' - this faster but scrifices image quality
-        ResizeOption: 'Bilinear',
-        AlignCorners: true,
-  },
-}
-// Or you can use one of the pre made configs but you need to specify the model url yourself //
-const config = {
-    ...YOLO.tinyYOLOLiteConfig,
-    // you can also edit them here
-    modelSize: 224,
-    modelURL: '',
-}
-
-const detector = new YOLO.Detector(config);
-
-detector.load().then(() => {
-    detector.detectAsync(img).then((dets) => {
-        console.log(dets)
-    });
-});
-// OR 
-await detector.load()
-const detections = await detector.detectAsync()
-console.log(detections)
+```sh
+pnpm install --frozen-lockfile
+pnpm model:prepare            # Tiny YOLOv3; pass names or "all" for more
+pnpm media:prepare            # optional sample videos for the playground
+pnpm example:node
+pnpm dev
 ```
 
-### Classifier:telescope:
-WIP
+Preparation verifies the pinned Darknet weights and configs, converts them to ONNX and writes manifests, graphs and sample images under `.cache/example/`. Python is only needed for conversion. `pnpm dev` opens the playground: still images and video files, model and backend switching, live thresholds, box overlays, playback controls and per-stage timings. Detection runs in a Web Worker; nothing leaves the device.
 
+- [Local walkthrough, expected results and troubleshooting](docs/local-testing.md)
+- [Detector API and supported inputs](packages/yolo/README.md)
+- [Darknet validation, YOLO9000 corrections, measurements and provenance](docs/model-validation.md)
+- [Development and testing](AGENTS.md)
+
+Weights and graphs are excluded from the repository and the package. Review the model and dataset terms before hosting model files.
